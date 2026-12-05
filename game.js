@@ -10,13 +10,13 @@
      *HTML() functions        what gets drawn; styles live in styles.css */
 {
 const CONFIG={
-  names:['You','Rook','Pip'],          // seat 0 is the human
+  botNames:['Milo','Sunny','Waffle','Biscuit','Noodle','Pickles','Ziggy','Peaches','Gizmo','Mochi','Bramble','Tater','Sprout','Clover','Pebble','Banjo'],
   botColors:[null,'#2a9d8f','#e76f51'], // avatar colours for seats 1 and 2
   rounds:3,                            // rounds per game
   handSize:3,                          // cards in hand after each refill
   asideTwoPlayer:13,                   // cards set aside unseen each round with 1 opponent
   tripleWins:true,                     // three of a rank in one round wins the game
-  defaultOpponents:1,                  // 1 or 2
+  defaultOpponents:2,                  // 1 or 2 (2 = 3-player game)
   defaultSteal:false,                  // optional steal rule on at start
   botDelayMs:900,                      // pause before cards flip and bots act
   bot:{
@@ -38,7 +38,7 @@ const freshDeck=()=>{const d=[];for(const s of SU)for(let r=2;r<=14;r++)d.push([
 const tr=()=>S.battle?S.battle[1]:'';
 const key=c=>(c[1]===tr()?100:0)+c[0];
 const ids=()=>[...Array(S.n).keys()];
-const nm=p=>CONFIG.names[p];
+const nm=p=>S.names[p];
 const cnt=(p,r)=>S.won[p].filter(x=>x[0]===r).length;
 const total=p=>S.scores[p].reduce((a,b)=>a+b,0);
 const weakest=h=>h.reduce((a,c)=>key(c)<key(a)?c:a);
@@ -58,7 +58,8 @@ function score(cards){
 /* ---------- game flow ---------- */
 function newGame(n,steal){
   clearTimeout(timer);
-  S={n,steal,cfg:{n,steal},round:1,dealer:n-1,scores:Array.from({length:n},()=>[]),deck:[],aside:0,hands:[],won:[],battle:null,plays:[],cont:[],order:[],ri:0,sel:null,anim:false,phase:'',msg:'',hist:[],swaps:[],winp:null,winner:null,reason:'',breaks:null,rps:null};
+  const bots=shuffle([...CONFIG.botNames]).slice(0,2);
+  S={n,steal,cfg:{n,steal},names:['You',...bots],round:1,dealer:n-1,scores:Array.from({length:n},()=>[]),deck:[],aside:0,hands:[],won:[],battle:null,plays:[],cont:[],order:[],ri:0,sel:null,anim:false,phase:'',msg:'',hist:[],swaps:[],winp:null,winner:null,reason:'',breaks:null,rps:null};
   startRound();
 }
 function startRound(){

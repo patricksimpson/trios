@@ -22,7 +22,7 @@ The page loads two fonts (Figtree and Roboto Slab) from Google Fonts. If you'd r
 
 Start with `CONFIG` at the top of `game.js`:
 
-- `names`, `botColors`: who you play against
+- `botNames`, `botColors`: who you play against (two random names picked each game)
 - `rounds`, `handSize`, `asideTwoPlayer`: the shape of a game
 - `tripleWins`: turn the three-of-a-kind instant win off
 - `defaultOpponents`, `defaultSteal`: what a fresh page starts with

@@ -98,4 +98,12 @@ a{color:inherit}
 .rules table{width:auto;min-width:220px;margin:8px 0}
 .rules td,.rules th{padding:5px 14px 5px 4px}
 .rules .eg{background:light-dark(#efe7d7,#121a15);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:12px 0}
+
+/* izerop banner */
+.promo-banner{grid-column:1/-1;max-width:860px;width:100%;justify-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:14px 20px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.promo-banner:hover,.promo-banner:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
+.promo-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--felt);color:var(--on);font:700 13px 'Roboto Slab',serif;letter-spacing:.02em;white-space:nowrap}
+.promo-copy{flex:1 1 260px;font-size:15px;line-height:1.4;color:var(--muted)}
+.promo-copy strong{color:var(--ink)}
+.promo-cta{font:700 14px Figtree,sans-serif;padding:8px 14px;border-radius:10px;background:var(--gold);color:#2a1d05;white-space:nowrap}
 .red-suit{color:var(--red)}
