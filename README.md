@@ -6,7 +6,8 @@ A card game for 2 or 3 players, playable in the browser against one or two compu
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: the game table, the quick rules and the full rules |
+| `index.html` | The game page: the game table and quick rules |
+| `rules.html` | Full rules page ("How to play Trios") |
 | `styles.css` | All the styling (felt table, cards, rules section) |
 | `game.js` | The game itself, plain JavaScript |
 

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Play Trios — Rules</title>
+<meta name="description" content="Complete rules for Trios, a quick card game for 2 or 3 players using a standard 52-card deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap rules-page">
+<nav class="rules-nav" aria-label="Navigation">
+  <a class="back-link" href="./">&larr; Back to Trios</a>
+  <a class="back-link back-link--muted" href="../">All Games</a>
+</nav>
+
+<section id="rules" class="box rules" aria-labelledby="rules-title">
+<h1 id="rules-title">How to play Trios</h1>
+<p class="lead">A card game for 2 or 3 players. It's best with 3. Win battle cards, collect pairs, and score big. Win three of a kind in one round and you win the whole game on the spot.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>One standard 52-card deck, no jokers</li>
+<li>Paper and a pencil for scores</li>
+</ul>
+
+<h3>Card values</h3>
+<p>Cards rank from low to high: 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace. The same values count for winning battles and for scoring.</p>
+<table>
+<thead><tr><th>Card</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>2 to 10</td><td>Face value</td></tr>
+<tr><td>Jack</td><td>11</td></tr>
+<tr><td>Queen</td><td>12</td></tr>
+<tr><td>King</td><td>13</td></tr>
+<tr><td>Ace</td><td>14</td></tr>
+</tbody>
+</table>
+<p>Suits only matter for trump.</p>
+
+<h3>Game, rounds and battles</h3>
+<ul>
+<li><b>Game:</b> 3 rounds. Add up your round scores at the end, and the highest total wins.</li>
+<li><b>Round:</b> one full trip through the deck. Shuffle and deal at the start, play battles until the deck runs out, then score the cards you won.</li>
+<li><b>Battle:</b> one fight over a single battle card. Everyone plays a card, and the best card takes the battle card.</li>
+</ul>
+
+<h3>Setup for each round</h3>
+<ol>
+<li>Pick a dealer for round 1. After each round the deal passes to the left.</li>
+<li>Shuffle all 52 cards and place the deck face down in the middle. With 2 players, first set 13 cards aside (see Playing with 2 players).</li>
+<li>Deal 3 cards face down to each player. This is your hand.</li>
+<li>Flip the top card of the deck face up next to it. This is the <b>battle card</b>, the card everyone is fighting for.</li>
+</ol>
+
+<h3>Playing a battle</h3>
+<ol>
+<li><b>Trump.</b> The battle card's suit is trump for this battle.</li>
+<li><b>Discard and redraw (optional).</b> Starting left of the dealer and going around, each player may discard one card face down and draw one from the deck. One card, once per battle, and only while the deck has cards.</li>
+<li><b>Pick.</b> Everyone chooses one card from their hand and places it face down.</li>
+<li><b>Reveal.</b> Everyone flips their card at the same time.</li>
+<li><b>Win.</b> The best card wins. The winner takes the battle card and places it face up in front of them.</li>
+<li><b>Clean up.</b> All played cards go to the discard pile.</li>
+<li><b>Refill.</b> Everyone draws back up to 3 cards.</li>
+<li><b>Next battle.</b> Flip a new battle card and start again. Keep going until the deck runs out.</li>
+</ol>
+
+<h3>Who wins a battle</h3>
+<ul>
+<li>Any trump beats any card of another suit. A 2 of trump beats an Ace of any other suit.</li>
+<li>If more than one trump is played, the highest trump wins.</li>
+<li>If no trump is played, the highest card wins, whatever its suit.</li>
+</ul>
+<p class="eg"><b>Example:</b> The battle card is the 10<span class="red-suit">♥</span>, so hearts are trump. You play the 2<span class="red-suit">♥</span>, Sam plays the A♠ and Alex plays the K<span class="red-suit">♥</span>. Alex wins with the highest trump. If Alex had played the K♣ instead, your 2<span class="red-suit">♥</span> would win.</p>
+
+<h3>Ties</h3>
+<p>A tie only happens when no trump is played and the top cards are the same rank, like two 8s that aren't hearts when hearts are trump.</p>
+<ul>
+<li><b>Two-way tie:</b> only the tied players battle again. Each plays another card from their hand face down and they reveal together. There's no discard and redraw, and trump still counts. The best card wins the battle card. If they tie again, repeat.</li>
+<li><b>Out of cards:</b> if the tied players run out of cards before the tie is broken, the battle is a bust.</li>
+<li><b>Three-way tie:</b> if all three players play the same rank, the battle is a bust.</li>
+<li><b>Bust:</b> nobody wins. The battle card and every played card go to the discard pile. Everyone refills to 3 and a new battle card is flipped.</li>
+</ul>
+
+<h3>End of a round</h3>
+<p>The round ends when the deck doesn't have enough cards to refill everyone to 3 and still flip a new battle card. Cards left in hands or in the deck are discarded and don't score.</p>
+<p>Score the round, then shuffle all 52 cards together, pass the deal left and set up the next round. Won cards don't carry over between rounds.</p>
+
+<h3>Scoring a round</h3>
+<p>Add up the values of the battle cards you won, with one twist.</p>
+<ul>
+<li><b>Pairs multiply.</b> Two cards of the same rank multiply instead of add: 7 × 7 = 49.</li>
+<li><b>Same rank only.</b> A King and a Queen don't pair, so they add: 13 + 12 = 25. Two Kings multiply: 13 × 13 = 169.</li>
+<li><b>More than one pair:</b> each pair multiplies on its own, then everything adds together.</li>
+<li><b>Single cards</b> just add.</li>
+</ul>
+<p>A pair of Aces, 14 × 14 = 196, is the best score in the game.</p>
+
+<h4>Pair values</h4>
+<table>
+<thead><tr><th>Pair</th><th>Points</th><th>Pair</th><th>Points</th></tr></thead>
+<tbody>
+<tr><td>2s</td><td>4</td><td>9s</td><td>81</td></tr>
+<tr><td>3s</td><td>9</td><td>10s</td><td>100</td></tr>
+<tr><td>4s</td><td>16</td><td>Jacks</td><td>121</td></tr>
+<tr><td>5s</td><td>25</td><td>Queens</td><td>144</td></tr>
+<tr><td>6s</td><td>36</td><td>Kings</td><td>169</td></tr>
+<tr><td>7s</td><td>49</td><td>Aces</td><td>196</td></tr>
+<tr><td>8s</td><td>64</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h4>Worked example</h4>
+<p>At the end of round 1, here's what each player won:</p>
+<ul>
+<li><b>You:</b> 7♣, 7<span class="red-suit">♦</span>, K♠, 4<span class="red-suit">♥</span>. That's (7 × 7) + 13 + 4 = <b>66</b></li>
+<li><b>Sam:</b> Q<span class="red-suit">♦</span>, Q♠, 9♣, 9<span class="red-suit">♥</span>. That's (12 × 12) + (9 × 9) = 144 + 81 = <b>225</b></li>
+<li><b>Alex:</b> A<span class="red-suit">♥</span>, 5♣. That's 14 + 5 = <b>19</b></li>
+</ul>
+<p>Write those down, play rounds 2 and 3 the same way, and add up each player's three round scores.</p>
+
+<h3>Triple: instant win</h3>
+<p>If you win three cards of the same rank in one round, like three 5s or three Kings, you win the whole game the moment you take the third card. Four of a kind wins too.</p>
+
+<h3>Winning the game</h3>
+<p>After 3 rounds the highest total wins. If players tie for the highest total, they play rock paper scissors until someone wins.</p>
+
+<h3>Playing with 2 players</h3>
+<p>All the same rules apply, with one change: at the start of each round, after shuffling, set the top 13 cards aside face down without looking at them. They sit out the round. With only 2 players each of you wins about twice as many battle cards, and this keeps triples from deciding most games.</p>
+<p>A three-way tie can't happen, so every tie gets battled out.</p>
+
+<h3>Optional rule: Steal</h3>
+<p>When you win a battle with a card whose rank matches a card in another player's won pile, you also take one of those cards from them. If more than one player has that rank, take it from the player with the most of it. Stealing can break up someone's pair and finish yours, so steals make for big swings.</p>
+
+<div class="rules-foot">
+  <a class="back-link" href="./">&larr; Back to Trios</a>
+</div>
+</section>
+
+<section class="promo-strip" aria-label="More apps">
+  <a class="promo-card" href="https://gramtracker.app" target="_blank" rel="noopener">
+    <img class="promo-logo" src="logos/gramtracker.svg" alt="" width="36" height="36">
+    <span class="promo-text"><strong>Gram Tracker</strong><span>Fast, AI-assisted food &amp; weight tracking</span></span>
+  </a>
+  <a class="promo-card" href="https://pointer.bet" target="_blank" rel="noopener">
+    <img class="promo-logo" src="logos/pointer.svg" alt="" width="36" height="36">
+    <span class="promo-text"><strong>pointer.bet</strong><span>Fast planning poker for agile teams</span></span>
+  </a>
+  <a class="promo-card" href="https://izerop.com" target="_blank" rel="noopener">
+    <img class="promo-logo" src="logos/izerop.svg" alt="" width="36" height="36">
+    <span class="promo-text"><strong>izerop.com</strong><span>Fast file hosting, short links &amp; Markdown</span></span>
+  </a>
+</section>
+</div>
+</body>
+</html>
