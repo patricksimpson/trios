@@ -201,7 +201,7 @@ function pileHTML(p){
 const inPlay=()=>['redraw','play','reveal','tie','result'].includes(S.phase);
 function topHTML(){
   const differs=S.cfg.n!==S.n||S.cfg.steal!==S.steal;
-  return `<div class="top"><div><h1>Trios</h1><div class="sub">Round ${S.round} of ${CONFIG.rounds}, you against ${ids().slice(1).map(nm).join(' and ')}${S.steal?', steal rule on':''}</div></div>
+  return `<div class="top"><div><a class="hub-link" href="https://games.izerop.com/">&larr; All Games</a><h1>Trios</h1><div class="sub">Round ${S.round} of ${CONFIG.rounds}, you against ${ids().slice(1).map(nm).join(' and ')}${S.steal?', steal rule on':''}</div></div>
 <div class="ctrl"><span class="lab">Opponents</span><button class="btn${S.cfg.n===2?' on':''}" data-a="opp" data-v="2" aria-pressed="${S.cfg.n===2}">1</button><button class="btn${S.cfg.n===3?' on':''}" data-a="opp" data-v="3" aria-pressed="${S.cfg.n===3}">2</button><button class="btn${S.cfg.steal?' on':''}" data-a="steal" aria-pressed="${S.cfg.steal}">Steal rule</button><button class="btn${differs?' pri':''}" data-a="new">New game</button></div></div>`;
 }
 function seatHTML(p){

@@ -10,6 +10,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-
 .wrap{max-width:1240px;margin:0 auto;padding:16px max(16px,3vw) 32px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 .table{background:radial-gradient(ellipse at 50% 35%,#1f7d52,var(--felt) 55%,var(--felt2));border:10px solid var(--rim);border-radius:28px;box-shadow:inset 0 0 0 2px #7a4a25,inset 0 10px 40px rgba(0,0,0,.35);color:var(--on);padding:clamp(12px,2.5vw,24px);display:grid;gap:clamp(12px,2vw,20px)}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.hub-link{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--on);opacity:.82;text-decoration:none;margin-bottom:4px}
+.hub-link:hover,.hub-link:focus-visible{opacity:1;text-decoration:underline;outline:none}
 h1{font:800 clamp(32px,5vw,44px)/1.05 'Roboto Slab',Georgia,serif;margin:0;letter-spacing:-.02em}
 .sub,.lab{font-size:14px;opacity:.9}
 .ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
