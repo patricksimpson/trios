@@ -1,9 +1,10 @@
 /* Trios card game styles.
    The colours and card sizes live in the :root variables below, so most
    reskins only need changes there. */
-:root{color-scheme:light dark;--bg:light-dark(#e8e0d0,#0e1510);--ink:light-dark(#1f1a14,#ece5d6);--muted:light-dark(#5e554a,#a59c8c);--panel:light-dark(#f7f2e8,#18211b);--line:light-dark(#d3c8b4,#2c3a30);--felt:#176343;--felt2:#0d4129;--rim:#5b3418;--card:#fbf7ee;--cink:#1c1c1c;--red:#c8102e;--gold:#f2c14e;--on:#f3eedf;--cw:clamp(56px,14vw,88px);--bw:clamp(80px,19vw,118px)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#e8e0d0;--ink:#1f1a14;--muted:#5e554a;--panel:#f7f2e8;--line:#d3c8b4;--eg:#efe7d7;--felt:#176343;--felt2:#0d4129;--rim:#5b3418;--card:#fbf7ee;--cink:#1c1c1c;--red:#c8102e;--gold:#f2c14e;--on:#f3eedf;--cw:72px;--cw:clamp(56px,14vw,88px);--bw:98px;--bw:clamp(80px,19vw,118px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1510;--ink:#ece5d6;--muted:#a59c8c;--panel:#18211b;--line:#2c3a30;--eg:#121a15}}
+:root[data-theme=light]{color-scheme:light;--bg:#e8e0d0;--ink:#1f1a14;--muted:#5e554a;--panel:#f7f2e8;--line:#d3c8b4;--eg:#efe7d7}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1510;--ink:#ece5d6;--muted:#a59c8c;--panel:#18211b;--line:#2c3a30;--eg:#121a15}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -108,7 +109,7 @@ a{color:inherit}
 .rules .lead{font-size:18px}
 .rules table{width:auto;min-width:220px;margin:8px 0}
 .rules td,.rules th{padding:5px 14px 5px 4px}
-.rules .eg{background:light-dark(#efe7d7,#121a15);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:12px 0}
+.rules .eg{background:var(--eg);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:12px 0}
 .rules .red-suit{color:var(--red)}
 .rules-foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .red-suit{color:var(--red)}
