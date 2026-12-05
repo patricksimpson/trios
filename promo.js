@@ -24,79 +24,43 @@
     }
   ];
 
+  // Rotate cleanly on page refresh without repeating the previous banner
   var idx = Math.floor(Math.random() * items.length);
-  var timer = null;
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try {
+    var prev = sessionStorage.getItem("izerop_promo_idx");
+    if (prev !== null) {
+      idx = (parseInt(prev, 10) + 1) % items.length;
+    }
+    sessionStorage.setItem("izerop_promo_idx", String(idx));
+  } catch (e) {}
 
+  var item = items[idx];
+
+  if (!document.getElementById("izerop-promo-styles")) {
+    var style = document.createElement("style");
+    style.id = "izerop-promo-styles";
+    style.textContent =
+      ".iz-promo-wrap{grid-column:1/-1;width:100%;max-width:600px;margin:28px auto 0;justify-self:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}" +
+      ".iz-promo-box{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:#ffffff;border:1.5px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,.06);text-decoration:none;color:#0f172a;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}" +
+      ".iz-promo-box:hover,.iz-promo-box:focus-visible{border-color:#94a3b8;box-shadow:0 4px 14px rgba(15,23,42,.1);transform:translateY(-1px);outline:none}" +
+      ".iz-promo-logo{width:38px;height:38px;border-radius:9px;flex:none;display:block}" +
+      ".iz-promo-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;line-height:1.3}" +
+      ".iz-promo-name{font-size:15px;font-weight:700;color:#0f172a}" +
+      ".iz-promo-tag{font-size:13.5px;font-weight:400;color:#475569}" +
+      ".iz-promo-cta{flex:none;font-size:13px;font-weight:600;color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:6px 12px;border-radius:8px;white-space:nowrap;transition:background-color .15s ease}" +
+      ".iz-promo-box:hover .iz-promo-cta{background:#e2e8f0}" +
+      "@media(max-width:480px){.iz-promo-box{padding:12px 14px;gap:12px}.iz-promo-cta{display:none}}";
+    document.head.appendChild(style);
+  }
+
+  el.className = "iz-promo-wrap";
   el.innerHTML =
-    '<a class="promo-link" target="_blank" rel="noopener">' +
-      '<img class="promo-logo" width="28" height="28" alt="">' +
-      '<span class="promo-copy"><strong class="promo-name"></strong><span class="promo-sep" aria-hidden="true">&middot;</span><span class="promo-tag"></span></span>' +
-      '<span class="promo-arrow" aria-hidden="true">&#8599;</span>' +
-    '</a>' +
-    '<div class="promo-dots" role="tablist" aria-label="Featured projects">' +
-      items.map(function (item, i) {
-        return '<button type="button" class="promo-dot" data-i="' + i + '" aria-label="Show ' + item.name + '"></button>';
-      }).join("") +
-    '</div>';
-
-  var link = el.querySelector(".promo-link");
-  var logo = el.querySelector(".promo-logo");
-  var name = el.querySelector(".promo-name");
-  var tag = el.querySelector(".promo-tag");
-  var dots = el.querySelectorAll(".promo-dot");
-
-  function show(nextIdx, animate) {
-    idx = (nextIdx + items.length) % items.length;
-    var item = items[idx];
-    function apply() {
-      link.href = item.href;
-      logo.src = item.logo;
-      name.textContent = item.name;
-      tag.textContent = item.tagline;
-      dots.forEach(function (d, i) {
-        d.classList.toggle("is-active", i === idx);
-        d.setAttribute("aria-selected", i === idx ? "true" : "false");
-      });
-    }
-    if (animate && !reduced) {
-      link.classList.add("is-fading");
-      setTimeout(function () {
-        apply();
-        link.classList.remove("is-fading");
-      }, 180);
-    } else {
-      apply();
-    }
-  }
-
-  function start() {
-    if (reduced) return;
-    stop();
-    timer = setInterval(function () {
-      show(idx + 1, true);
-    }, 6500);
-  }
-
-  function stop() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  el.addEventListener("mouseenter", stop);
-  el.addEventListener("mouseleave", start);
-  el.addEventListener("focusin", stop);
-  el.addEventListener("focusout", start);
-
-  dots.forEach(function (dot) {
-    dot.addEventListener("click", function () {
-      show(Number(dot.getAttribute("data-i")), true);
-      start();
-    });
-  });
-
-  show(idx, false);
-  start();
+    '<a class="iz-promo-box" href="' + item.href + '" target="_blank" rel="noopener">' +
+      '<img class="iz-promo-logo" src="' + item.logo + '" width="38" height="38" alt="">' +
+      '<span class="iz-promo-body">' +
+        '<span class="iz-promo-name">' + item.name + '</span>' +
+        '<span class="iz-promo-tag">' + item.tagline + '</span>' +
+      '</span>' +
+      '<span class="iz-promo-cta">Visit &rarr;</span>' +
+    '</a>';
 })();
