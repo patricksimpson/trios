@@ -77,6 +77,12 @@ function weakest(h) {
 function strongest(h) {
   return h.reduce(function (a, c) { return key(c) > key(a) ? c : a; });
 }
+function isGoodCard(c) { return c[1] === tr() || c[0] >= 11; }
+function goodReason(c) {
+  if (c[1] === tr() && c[0] >= 11) return 'a high trump';
+  if (c[1] === tr()) return 'trump';
+  return 'a high card';
+}
 
 function score(cards) {
   var m = {};
@@ -136,7 +142,7 @@ function nextBattle() {
   }
   S.battle = S.deck.pop();
   S.plays = ids().map(function () { return []; });
-  S.cont = ids(); S.sel = null; S.winp = null; S.swaps = [];
+  S.cont = ids(); S.sel = null; S.confirmSwap = false; S.winp = null; S.swaps = [];
   S.order = ids().map(function (k) { return (S.dealer + 1 + k) % S.n; });
   S.ri = 0; S.phase = 'redraw';
   runRedraw();
@@ -146,7 +152,7 @@ function runRedraw() {
     var p = S.order[S.ri];
     if (!S.deck.length) { S.ri = S.n; break; }
     if (p === 0) {
-      S.msg = 'The battle card is <b>' + cs(S.battle) + '</b>, so ' + SN[tr()].toLowerCase() + ' are trump. Tap a card to swap it, or keep your hand.';
+      S.msg = 'Battle card is <b>' + cs(S.battle) + '</b> (' + SN[tr()].toLowerCase() + ' are trump). Tap a card to play it, or swap once before playing.';
       return render();
     }
     botRedraw(p); S.ri++;
@@ -388,9 +394,23 @@ function meHTML() {
   var hand = inPlay() ? S.hands[0].map(function (c, i) {
     return cardHTML(c, { btn: true, i: i, mark: live, sel: S.sel === i, dis: !(S.phase === 'redraw' || canPlay) });
   }).join('') : '';
+  var selCard = (S.sel != null && S.hands[0][S.sel]) ? S.hands[0][S.sel] : null;
+  var selLabel = selCard ? cs(selCard) : '';
   var acts = '';
-  if (S.phase === 'redraw') acts = '<button class="btn pri" data-a="swap"' + (S.sel == null ? ' disabled' : '') + '>Swap selected card</button><button class="btn" data-a="keep">Keep my hand</button>';
-  if (S.phase === 'result') acts = '<button class="btn pri" data-a="next">Next battle</button>';
+  if (S.phase === 'redraw') {
+    if (S.confirmSwap && selCard) {
+      acts = '<div class="confirm-bar"><span>Swap <b>' + selLabel + '</b>? That\'s ' + goodReason(selCard) + '.</span>' +
+        '<button class="btn warn" data-a="confirm-swap">Yes, swap ' + selLabel + '</button>' +
+        '<button class="btn" data-a="cancel-swap">Cancel</button></div>';
+    } else {
+      acts = '<button class="btn pri" data-a="play"' + (!selCard ? ' disabled' : '') + '>' + (selCard ? 'Play ' + selLabel : 'Play card') + '</button>' +
+        '<button class="btn swap-btn" data-a="swap"' + (!selCard || !S.deck.length ? ' disabled' : '') + '>' + (selCard ? '&#8644; Swap ' + selLabel : '&#8644; Swap card') + '</button>';
+    }
+  } else if (canPlay) {
+    acts = '<button class="btn pri" data-a="play"' + (!selCard ? ' disabled' : '') + '>' + (selCard ? 'Play ' + selLabel : 'Play card') + '</button>';
+  } else if (S.phase === 'result') {
+    acts = '<button class="btn pri" data-a="next">Next battle</button>';
+  }
   return '<section class="me">' + (S.msg ? '<p class="msg" aria-live="polite">' + S.msg + '</p>' : '') +
     (hand ? '<div class="hand">' + hand + '</div>' : '') +
     (acts ? '<div class="acts">' + acts + '</div>' : '') +
@@ -425,20 +445,51 @@ function findActionTarget(node) {
   }
   return null;
 }
+function doSwap() {
+  S.hands[0].splice(S.sel, 1);
+  S.hands[0].push(S.deck.pop());
+  S.sel = null;
+  S.confirmSwap = false;
+  S.ri++;
+  return runRedraw();
+}
 app.addEventListener('click', function (e) {
   var b = findActionTarget(e.target);
   if (!b || b.disabled || !S) return;
   var a = b.getAttribute('data-a');
   if (a === 'card') {
     var i = +b.getAttribute('data-i');
-    if (S.phase === 'redraw') { S.sel = S.sel === i ? null : i; return render(); }
-    if (S.phase === 'play' || (S.phase === 'tie' && has(S.cont, 0))) return humanPlay(i);
+    if (S.phase === 'redraw' || S.phase === 'play' || (S.phase === 'tie' && has(S.cont, 0))) {
+      S.sel = S.sel === i ? null : i;
+      S.confirmSwap = false;
+      return render();
+    }
+    return;
+  }
+  if (a === 'play' && S.sel != null) {
+    var idx = S.sel;
+    S.sel = null;
+    S.confirmSwap = false;
+    if (S.phase === 'redraw') {
+      S.ri++;
+      while (S.ri < S.n && S.deck.length) {
+        botRedraw(S.order[S.ri]);
+        S.ri++;
+      }
+      S.phase = 'play';
+    }
+    if (S.phase === 'play' || (S.phase === 'tie' && has(S.cont, 0))) return humanPlay(idx);
     return;
   }
   if (a === 'swap' && S.phase === 'redraw' && S.sel != null && S.deck.length) {
-    S.hands[0].splice(S.sel, 1); S.hands[0].push(S.deck.pop()); S.sel = null; S.ri++; return runRedraw();
+    if (isGoodCard(S.hands[0][S.sel]) && !S.confirmSwap) {
+      S.confirmSwap = true;
+      return render();
+    }
+    return doSwap();
   }
-  if (a === 'keep' && S.phase === 'redraw') { S.sel = null; S.ri++; return runRedraw(); }
+  if (a === 'confirm-swap' && S.phase === 'redraw' && S.sel != null && S.deck.length) return doSwap();
+  if (a === 'cancel-swap') { S.confirmSwap = false; return render(); }
   if (a === 'next' && S.phase === 'result') return nextBattle();
   if (a === 'round' && S.phase === 'roundEnd') return nextRound();
   if (a === 'rps' && S.phase === 'rps') return throwRps(+b.getAttribute('data-v'));

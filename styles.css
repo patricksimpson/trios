@@ -17,7 +17,15 @@ h1{font:800 clamp(32px,5vw,44px)/1.05 'Roboto Slab',Georgia,serif;margin:0;lette
 .ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:var(--on);cursor:pointer}
 .btn:hover{background:rgba(0,0,0,.32)}
-.btn.pri{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.btn.pri{background:var(--gold);color:#2a1d05;border-color:var(--gold);font-weight:700}
+.btn.pri:hover:not(:disabled){background:#f5cb66}
+.btn.swap-btn{background:transparent;border:2px dashed rgba(255,255,255,.45);color:var(--on)}
+.btn.swap-btn:hover:not(:disabled){background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.75)}
+.btn.warn{background:#dc2626;color:#fff;border-color:#dc2626;font-weight:700}
+.btn.warn:hover:not(:disabled){background:#b91c1c}
+.confirm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1.5px solid rgba(242,193,78,.55)}
+.confirm-bar span{font-size:15px}
+.confirm-bar b{color:var(--gold)}
 .btn.on{background:var(--on);color:#0f3d28;border-color:var(--on)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
