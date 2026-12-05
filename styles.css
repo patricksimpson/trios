@@ -1,0 +1,101 @@
+/* Trios card game styles.
+   The colours and card sizes live in the :root variables below, so most
+   reskins only need changes there. */
+:root{color-scheme:light dark;--bg:light-dark(#e8e0d0,#0e1510);--ink:light-dark(#1f1a14,#ece5d6);--muted:light-dark(#5e554a,#a59c8c);--panel:light-dark(#f7f2e8,#18211b);--line:light-dark(#d3c8b4,#2c3a30);--felt:#176343;--felt2:#0d4129;--rim:#5b3418;--card:#fbf7ee;--cink:#1c1c1c;--red:#c8102e;--gold:#f2c14e;--on:#f3eedf;--cw:clamp(56px,14vw,88px);--bw:clamp(80px,19vw,118px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(16px,3vw) 32px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.table{background:radial-gradient(ellipse at 50% 35%,#1f7d52,var(--felt) 55%,var(--felt2));border:10px solid var(--rim);border-radius:28px;box-shadow:inset 0 0 0 2px #7a4a25,inset 0 10px 40px rgba(0,0,0,.35);color:var(--on);padding:clamp(12px,2.5vw,24px);display:grid;gap:clamp(12px,2vw,20px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font:800 clamp(32px,5vw,44px)/1.05 'Roboto Slab',Georgia,serif;margin:0;letter-spacing:-.02em}
+.sub,.lab{font-size:14px;opacity:.9}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:var(--on);cursor:pointer}
+.btn:hover{background:rgba(0,0,0,.32)}
+.btn.pri{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.btn.on{background:var(--on);color:#0f3d28;border-color:var(--on)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.seat{background:rgba(0,0,0,.16);border-radius:16px;padding:10px 12px;display:grid;gap:8px}
+.who{display:flex;align-items:center;gap:10px}
+.who svg{width:40px;height:40px;flex:none}
+.who b{font:700 18px 'Roboto Slab',serif}
+.pts{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.minih{display:flex;gap:4px}
+.back{display:block;border-radius:8px;border:2px solid var(--card);background:repeating-linear-gradient(45deg,#8e1b23 0 6px,#a8262f 6px 12px)}
+.minih .back{width:26px;height:36px;border-radius:5px}
+.pile{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center}
+.chip{display:inline-flex;background:var(--card);color:var(--cink);border-radius:6px;padding:2px 7px;font:700 14px 'Roboto Slab',serif;white-space:nowrap}
+.chip.red{color:var(--red)}
+.pair{display:inline-flex;gap:3px;padding:3px;border-radius:9px;background:var(--gold)}
+.empty{font-size:14px;opacity:.75}
+.center{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(12px,3vw,32px);align-items:center;background:rgba(0,0,0,.12);border-radius:20px;padding:clamp(12px,2vw,20px)}
+.center.pan{grid-template-columns:minmax(0,1fr)}
+.deck,.bc{display:grid;justify-items:center;gap:6px;text-align:center;font-size:14px}
+.stack .back{width:var(--cw);height:calc(var(--cw)*1.4);box-shadow:3px 3px 0 #0b2e1d,6px 6px 0 #0b2e1d}
+.hole{width:var(--cw);height:calc(var(--cw)*1.4);border:2px dashed rgba(255,255,255,.35);border-radius:10px}
+.trumpl{color:var(--gold);font-weight:700;font-size:15px}
+.plays{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.slot{display:grid;justify-items:center;gap:6px;font-size:14px;padding-bottom:12px;text-align:center}
+.slot.out{opacity:.55}
+.slot.win .card{box-shadow:0 0 0 4px var(--gold),0 8px 18px rgba(0,0,0,.35)}
+.card{--w:var(--cw);width:var(--w);height:calc(var(--w)*1.4);border-radius:10px;background:var(--card);color:var(--cink);border:0;padding:0;position:relative;font-family:'Roboto Slab',serif;box-shadow:0 4px 10px rgba(0,0,0,.3);display:block;flex:none}
+.card.big{--w:var(--bw)}
+.card.red{color:var(--red)}
+.card .ix{position:absolute;top:5px;left:6px;font-weight:800;font-size:calc(var(--w)*.19);line-height:1.05;text-align:center}
+.card .ix.b{top:auto;left:auto;bottom:5px;right:6px;transform:rotate(180deg)}
+.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--w)*.42)}
+.card.trump::after{content:'trump';position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);background:var(--gold);color:#2a1d05;font:700 13px/1.2 Figtree,sans-serif;padding:1px 7px;border-radius:6px}
+button.card{cursor:pointer;transition:transform .15s}
+button.card:not(:disabled):hover{transform:translateY(-6px)}
+button.card.sel{transform:translateY(-12px);box-shadow:0 0 0 4px #fff,0 10px 20px rgba(0,0,0,.35)}
+button.card:disabled{cursor:default}
+.flip{animation:flip .45s ease-out both}
+@keyframes flip{from{transform:perspective(600px) rotateY(90deg)}to{transform:none}}
+.me{display:grid;gap:10px}
+.msg{font-size:17px;min-height:1.5em;margin:0}
+.msg b{color:var(--gold)}
+.hand{display:flex;gap:clamp(8px,2vw,16px);padding:10px 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.mine{display:flex;align-items:center;gap:10px}
+.panel{display:grid;gap:12px}
+.panel h2{font:800 clamp(26px,4vw,34px)/1.1 'Roboto Slab',serif;margin:0}
+.panel p{margin:0}
+.rows{display:grid;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:6px}
+aside{display:grid;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h3{margin:0 0 8px;font:700 18px 'Roboto Slab',serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td.live{color:var(--muted);font-style:italic}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.hist{margin:0;padding-left:18px;font-size:15px}
+.hist li{margin:3px 0}
+details summary{cursor:pointer;font-weight:700;min-height:28px}
+details ul{padding-left:18px;margin:8px 0;font-size:15px}
+details li{margin:4px 0}
+a{color:inherit}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.center{grid-template-columns:auto auto;justify-content:center}.plays{grid-column:1/-1}.seats{grid-template-columns:minmax(0,1fr)}.ctrl .lab{width:100%}}
+@media(prefers-reduced-motion:reduce){.flip{animation:none}button.card{transition:none}}
+
+/* Rules section */
+.rules{grid-column:1/-1;max-width:860px;width:100%;justify-self:center;padding:clamp(18px,3vw,32px)}
+.rules h2{font:800 clamp(28px,4vw,36px)/1.1 'Roboto Slab',Georgia,serif;margin:0 0 8px}
+.rules h3{font:700 21px/1.25 'Roboto Slab',Georgia,serif;margin:28px 0 8px}
+.rules h4{font:700 17px/1.3 'Roboto Slab',Georgia,serif;margin:18px 0 6px}
+.rules p{margin:8px 0}
+.rules ul,.rules ol{padding-left:22px;margin:8px 0}
+.rules li{margin:5px 0}
+.rules .lead{font-size:18px}
+.rules table{width:auto;min-width:220px;margin:8px 0}
+.rules td,.rules th{padding:5px 14px 5px 4px}
+.rules .eg{background:light-dark(#efe7d7,#121a15);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:12px 0}
+.red-suit{color:var(--red)}
