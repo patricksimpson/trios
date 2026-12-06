@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <div class="wrap">
 <nav class="game-nav" aria-label="Navigation">
   <a class="back-link back-link--muted" href="https://games.izerop.com/">&larr; All Games</a>
-  <a class="back-link back-link--muted" href="rules.html">How to Play</a>
+  <a class="back-link back-link--muted" href="rules.html" target="_blank" rel="noopener" data-open-rules>How to Play</a>
 </nav>
 <main id="app" class="table"><h1>Trios</h1><p>Dealing the cards…</p><noscript><p>The game needs JavaScript. You can still read the <a href="rules.html">full rules</a>.</p></noscript></main>
 <aside>
@@ -37,9 +37,9 @@
 <li>With one opponent, 13 cards are set aside unseen each round.</li>
 <li>Steal rule (optional): win a battle with a card that matches a rank in someone's won pile, and you take one of those cards too.</li>
 </ul>
-<a class="rules-link" href="rules.html">Full rules &rarr;</a>
+<a class="rules-link" href="rules.html" target="_blank" rel="noopener" data-open-rules>Full rules &rarr;</a>
 </details>
-<a class="box rules-cta" href="rules.html">
+<a class="box rules-cta" href="rules.html" target="_blank" rel="noopener" data-open-rules>
   <strong>How to play Trios</strong>
   <span>Read the full rules &rarr;</span>
 </a>
@@ -53,13 +53,52 @@
   </a>
 </aside>
 </div>
+<div id="rules-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+  <div class="modal-backdrop" data-close-rules></div>
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <strong id="rules-modal-title">How to Play Trios</strong>
+      <div class="modal-actions">
+        <a class="modal-ext" href="rules.html" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+        <button type="button" class="modal-close" data-close-rules aria-label="Close rules">&times; Close</button>
+      </div>
+    </div>
+    <iframe id="rules-frame" class="modal-frame" title="How to play Trios"></iframe>
+  </div>
+</div>
 <script>
 window.onerror = function (msg, url, line) {
   var el = document.getElementById('app');
   if (el) el.innerHTML = '<h1>Trios</h1><p>Error: ' + msg + ' (line ' + line + ')</p>';
 };
+(function () {
+  var modal = document.getElementById('rules-modal');
+  var frame = document.getElementById('rules-frame');
+  if (!modal || !frame) return;
+  function openModal(e) {
+    e.preventDefault();
+    if (!frame.getAttribute('src')) frame.setAttribute('src', 'rules.html?embed=1');
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-open-rules') !== null) return openModal(e);
+      if (node.getAttribute && node.getAttribute('data-close-rules') !== null) return closeModal();
+      node = node.parentNode;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && !modal.hidden) closeModal();
+  });
+})();
 </script>
-<script src="game.js?v=4"></script>
-<script src="promo.js?v=4"></script>
+<script src="game.js?v=5"></script>
+<script src="promo.js?v=5"></script>
 </body>
 </html>

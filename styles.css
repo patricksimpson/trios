@@ -121,3 +121,54 @@ a{color:inherit}
 .rules .red-suit{color:var(--red)}
 .rules-foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .red-suit{color:var(--red)}
+
+/* Live scorebar & battle gain highlights */
+.scorebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16)}
+.sb-round{font:700 13px 'Roboto Slab',serif;padding:4px 10px;border-radius:999px;background:var(--gold);color:#2a1d05;white-space:nowrap}
+.sb-item{display:flex;align-items:baseline;gap:8px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:14px}
+.sb-item.is-me{background:rgba(242,193,78,.18);border-color:rgba(242,193,78,.5)}
+.sb-item.is-gain{box-shadow:0 0 0 2px var(--gold);background:rgba(242,193,78,.28)}
+.sb-name{font-weight:700}
+.sb-nums{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb-tot{font:800 16px 'Roboto Slab',serif;color:var(--gold)}
+.sb-nums small{opacity:.88;font-size:12.5px}
+.seat.seat-win{box-shadow:0 0 0 2px var(--gold);background:rgba(242,193,78,.14)}
+.gain-pill{display:inline-block;margin-left:4px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#2a1d05;font:700 14px Figtree,sans-serif;white-space:nowrap}
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.pts-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:rgba(242,193,78,.2);border:1px solid rgba(242,193,78,.55);color:var(--gold);font:700 14px Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.pts-badge.is-gain{background:var(--gold);color:#2a1d05}
+.pts-total{margin-left:auto;font:700 14px Figtree,sans-serif;opacity:.92;font-variant-numeric:tabular-nums}
+
+/* Scoreboard box upgrades */
+.score-box h3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.round-tag{font:700 12px Figtree,sans-serif;padding:2px 8px;border-radius:999px;background:var(--felt);color:var(--on)}
+th.cur-col{color:var(--felt);border-bottom:2px solid var(--gold)}
+td.cur-cell{font-style:normal;font-weight:700;color:var(--ink);background:rgba(242,193,78,.16);border-radius:4px}
+tr.me-row td{font-weight:700}
+td.tot-cell{font-size:16px}
+
+/* Win celebration panel */
+.win-panel{text-align:center;padding:20px 18px;border-radius:18px;background:radial-gradient(ellipse at top,rgba(242,193,78,.28),rgba(0,0,0,.22) 70%);border:2px solid var(--gold);box-shadow:0 0 28px rgba(242,193,78,.25)}
+.win-badge{display:inline-block;justify-self:center;padding:5px 14px;border-radius:999px;background:var(--gold);color:#2a1d05;font:800 14px Figtree,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.win-panel h2{font-size:clamp(32px,6vw,46px);color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.over-badge{display:inline-block;justify-self:center;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);font:700 13px Figtree,sans-serif}
+.win-reason{font-size:16px;opacity:.95}
+.win-panel .acts,.over-panel .acts{justify-content:center}
+.rows .row-win{background:rgba(242,193,78,.18);padding:8px 10px;border-radius:10px;border-bottom:0;color:var(--gold)}
+
+/* In-game rules modal */
+body.modal-open{overflow:hidden}
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.modal-dialog{position:relative;z-index:1;width:100%;max-width:860px;height:min(86vh,780px);background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.modal-head strong{font:700 18px 'Roboto Slab',serif}
+.modal-actions{display:flex;align-items:center;gap:10px}
+.modal-ext{font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:none}
+.modal-ext:hover{color:var(--ink);text-decoration:underline}
+.modal-close{font:700 14px Figtree,sans-serif;padding:7px 13px;border-radius:10px;border:1px solid var(--line);background:var(--felt);color:var(--on);cursor:pointer}
+.modal-close:hover{filter:brightness(1.1)}
+.modal-frame{flex:1;width:100%;border:0;background:var(--bg)}
+body.is-embed .rules-nav,body.is-embed .rules-foot,body.is-embed .iz-promo-wrap,body.is-embed .promo-bar{display:none}
+body.is-embed .wrap{padding:12px}

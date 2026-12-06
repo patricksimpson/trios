@@ -71,6 +71,68 @@ function cnt(p, r) {
 function total(p) {
   return S.scores[p].reduce(function (a, b) { return a + b; }, 0);
 }
+function liveRound(p) {
+  return inPlay() ? score(S.won[p] || []).t : 0;
+}
+function liveTotal(p) {
+  return total(p) + liveRound(p);
+}
+function launchConfetti() {
+  if (typeof window === 'undefined' || !document.body) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var existing = document.getElementById('trios-confetti');
+  if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+  var canvas = document.createElement('canvas');
+  canvas.id = 'trios-confetti';
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext && canvas.getContext('2d');
+  if (!ctx) return;
+  var W = canvas.width = window.innerWidth;
+  var H = canvas.height = window.innerHeight;
+  var colors = ['#f2c14e', '#22c55e', '#ef4444', '#38bdf8', '#fbf7ee', '#f97316', '#a855f7'];
+  var pieces = [];
+  for (var i = 0; i < 110; i++) {
+    pieces.push({
+      x: Math.random() * W,
+      y: -20 - Math.random() * H * 0.45,
+      w: 7 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      vx: (Math.random() - 0.5) * 3.2,
+      vy: 2.6 + Math.random() * 3.8,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.22,
+      col: colors[i % colors.length]
+    });
+  }
+  var start = Date.now();
+  function frame() {
+    var elapsed = Date.now() - start;
+    ctx.clearRect(0, 0, W, H);
+    var alpha = elapsed > 2400 ? Math.max(0, 1 - (elapsed - 2400) / 900) : 1;
+    ctx.globalAlpha = alpha;
+    for (var j = 0; j < pieces.length; j++) {
+      var p = pieces[j];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.col;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (elapsed < 3300) {
+      if (window.requestAnimationFrame) window.requestAnimationFrame(frame);
+      else setTimeout(frame, 16);
+    } else if (canvas.parentNode) {
+      canvas.parentNode.removeChild(canvas);
+    }
+  }
+  frame();
+}
 function weakest(h) {
   return h.reduce(function (a, c) { return key(c) < key(a) ? c : a; });
 }
@@ -142,7 +204,7 @@ function nextBattle() {
   }
   S.battle = S.deck.pop();
   S.plays = ids().map(function () { return []; });
-  S.cont = ids(); S.sel = null; S.confirmSwap = false; S.winp = null; S.swaps = [];
+  S.cont = ids(); S.sel = null; S.confirmSwap = false; S.winp = null; S.lastGain = null; S.swaps = [];
   S.order = ids().map(function (k) { return (S.dealer + 1 + k) % S.n; });
   S.ri = 0; S.phase = 'redraw';
   runRedraw();
@@ -195,10 +257,12 @@ function bust(t) {
   S.hist.unshift('Bust on ' + cs(S.battle));
   S.hist.length = Math.min(S.hist.length, 8);
   S.msg = t + ' Nobody wins <b>' + cs(S.battle) + '</b>.';
-  S.phase = 'result'; S.winp = null; render();
+  S.phase = 'result'; S.winp = null; S.lastGain = null; render();
 }
 function award(w, c) {
-  var b = S.battle; S.won[w].push(b); S.winp = w;
+  var b = S.battle;
+  var before = score(S.won[w]).t;
+  S.won[w].push(b); S.winp = w;
   var line = nm(w) + ' won <b>' + cs(b) + '</b> with ' + cs(c);
   if (S.steal) {
     var vic = ids().filter(function (j) { return j !== w && cnt(j, c[0]) > 0; })
@@ -214,7 +278,10 @@ function award(w, c) {
       }
     }
   }
-  S.hist.unshift(line.replace(/<\/?b>/g, ''));
+  var after = score(S.won[w]).t;
+  var delta = after - before;
+  S.lastGain = { p: w, delta: delta, roundPts: after };
+  S.hist.unshift(line.replace(/<\/?b>/g, '') + ' (+' + delta + ')');
   S.hist.length = Math.min(S.hist.length, 8);
   var tri = null;
   if (CONFIG.tripleWins) {
@@ -225,10 +292,14 @@ function award(w, c) {
   }
   if (tri !== null) {
     S.winner = w;
-    S.reason = (w === 0 ? 'You' : nm(w)) + ' won three ' + plural(tri) + ' in one round, an instant win.';
-    S.phase = 'over'; S.msg = ''; return render();
+    S.reason = (w === 0 ? 'You' : nm(w)) + ' won three ' + plural(tri) + ' in one round — an instant win!';
+    S.phase = 'over'; S.msg = '';
+    render();
+    if (w === 0) launchConfetti();
+    return;
   }
-  S.msg = line + '.'; S.phase = 'result'; render();
+  S.msg = line + ' <span class="gain-pill">+' + delta + ' pts &rarr; ' + after + ' this round</span>';
+  S.phase = 'result'; render();
 }
 function endRound() {
   S.breaks = ids().map(function (p) { return score(S.won[p]); });
@@ -246,7 +317,9 @@ function finish() {
   if (tied.length === 1) {
     S.winner = tied[0];
     S.reason = 'Highest total after ' + CONFIG.rounds + ' rounds.';
-    S.phase = 'over'; return render();
+    S.phase = 'over'; render();
+    if (S.winner === 0) launchConfetti();
+    return;
   }
   S.rps = { tied: tied, score: m, last: '' };
   S.phase = 'rps'; render(); kick();
@@ -269,7 +342,9 @@ function throwRps(v) {
   if (winners.length === 1) {
     S.winner = winners[0];
     S.reason = 'Tied on points, then won at rock paper scissors (' + shown + ').';
-    S.phase = 'over'; return render();
+    S.phase = 'over'; render();
+    if (S.winner === 0) launchConfetti();
+    return;
   }
   S.rps.tied = winners;
   S.rps.last = shown + '. ' + winners.map(nm).join(' and ') + ' go again.';
@@ -353,8 +428,21 @@ function topHTML() {
     '<button class="btn' + (S.cfg.steal ? ' on' : '') + '" data-a="steal" aria-pressed="' + S.cfg.steal + '">Steal rule</button>' +
     '<button class="btn' + (differs ? ' pri' : '') + '" data-a="new">New game</button></div></div>';
 }
+function scorebarHTML() {
+  var chips = ids().map(function (p) {
+    var rPts = inPlay() ? score(S.won[p] || []).t : (S.scores[p][S.round - 1] || 0);
+    var gTot = liveTotal(p);
+    var gained = S.phase === 'result' && S.lastGain && S.lastGain.p === p;
+    return '<div class="sb-item' + (p === 0 ? ' is-me' : '') + (gained ? ' is-gain' : '') + '">' +
+      '<span class="sb-name">' + nm(p) + '</span>' +
+      '<span class="sb-nums"><b class="sb-tot">' + gTot + '</b> <small>R' + S.round + ': ' + rPts + (gained ? ' (+' + S.lastGain.delta + ')' : '') + '</small></span>' +
+      '</div>';
+  }).join('');
+  return '<section class="scorebar" aria-label="Live scores"><span class="sb-round">Round ' + S.round + '/' + CONFIG.rounds + '</span>' + chips + '</section>';
+}
 function seatHTML(p) {
-  return '<div class="seat"><div class="who">' + avatar(p) + '<b>' + nm(p) + '</b><span class="pts">' + score(S.won[p]).t + ' this round</span></div>' +
+  var gained = S.phase === 'result' && S.lastGain && S.lastGain.p === p;
+  return '<div class="seat' + (gained ? ' seat-win' : '') + '"><div class="who">' + avatar(p) + '<b>' + nm(p) + '</b><span class="pts">' + score(S.won[p]).t + ' this round' + (gained ? ' (+' + S.lastGain.delta + ')' : '') + '</span></div>' +
     '<div class="minih" aria-label="' + S.hands[p].length + ' cards in hand">' + (inPlay() ? S.hands[p].map(function () { return '<i class="back"></i>'; }).join('') : '') + '</div>' +
     '<div class="pile">' + pileHTML(p) + '</div></div>';
 }
@@ -367,8 +455,18 @@ function centerHTML() {
   }
   if (S.phase === 'over') {
     var w = S.winner;
-    return '<div class="panel"><h2>' + (w === 0 ? 'You win!' : nm(w) + ' wins') + '</h2><p>' + S.reason + '</p><div class="rows">' +
-      ids().map(function (p) { return '<div><span><b>' + nm(p) + '</b></span><span>' + total(p) + ' points</span></div>'; }).join('') +
+    var isWin = w === 0;
+    var ranked = ids().slice().sort(function (a, b) {
+      if (a === w) return -1;
+      if (b === w) return 1;
+      return liveTotal(b) - liveTotal(a);
+    });
+    return '<div class="panel' + (isWin ? ' win-panel' : ' over-panel') + '">' +
+      (isWin ? '<div class="win-badge">&#127942; Victory!</div>' : '<div class="over-badge">Game Over</div>') +
+      '<h2>' + (isWin ? 'You Win!' : nm(w) + ' wins!') + '</h2><p class="win-reason">' + S.reason + '</p><div class="rows">' +
+      ranked.map(function (p) {
+        return '<div class="' + (p === w ? 'row-win' : '') + '"><span><b>' + (p === w ? '&#128081; ' : '') + nm(p) + '</b></span><span><b>' + liveTotal(p) + ' points</b></span></div>';
+      }).join('') +
       '</div><div class="acts"><button class="btn pri" data-a="new">Play again</button></div></div>';
   }
   if (S.phase === 'rps') {
@@ -411,28 +509,30 @@ function meHTML() {
   } else if (S.phase === 'result') {
     acts = '<button class="btn pri" data-a="next">Next battle</button>';
   }
+  var myRound = score(S.won[0] || []).t;
+  var myGain = S.phase === 'result' && S.lastGain && S.lastGain.p === 0;
   return '<section class="me">' + (S.msg ? '<p class="msg" aria-live="polite">' + S.msg + '</p>' : '') +
     (hand ? '<div class="hand">' + hand + '</div>' : '') +
     (acts ? '<div class="acts">' + acts + '</div>' : '') +
-    '<div class="mine"><b>Your cards won</b><span class="pts">' + score(S.won[0] || []).t + ' this round</span></div><div class="pile">' + pileHTML(0) + '</div></section>';
+    '<div class="mine"><b>Your cards won</b><span class="pts-badge' + (myGain ? ' is-gain' : '') + '">R' + S.round + ': ' + myRound + ' pts' + (myGain ? ' (+' + S.lastGain.delta + ')' : '') + '</span><span class="pts-total">Total: ' + liveTotal(0) + '</span></div><div class="pile">' + pileHTML(0) + '</div></section>';
 }
 function sideHTML() {
   var rs = range(CONFIG.rounds);
   var rows = ids().map(function (p) {
-    return '<tr><td>' + nm(p) + '</td>' + rs.map(function (k) {
+    return '<tr class="' + (p === 0 ? 'me-row' : '') + '"><td>' + nm(p) + '</td>' + rs.map(function (k) {
       if (k < S.scores[p].length) return '<td>' + S.scores[p][k] + '</td>';
-      if (k === S.round - 1 && inPlay()) return '<td class="live">' + score(S.won[p]).t + '</td>';
-      return '<td></td>';
-    }).join('') + '<td><b>' + total(p) + '</b></td></tr>';
+      if (k === S.round - 1 && inPlay()) return '<td class="live cur-cell">' + score(S.won[p]).t + '</td>';
+      return '<td>—</td>';
+    }).join('') + '<td class="tot-cell"><b>' + liveTotal(p) + '</b></td></tr>';
   }).join('');
   var hist = S.hist.length ? '<ul class="hist">' + S.hist.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' : '<p class="note">Battles this round will show here.</p>';
-  return '<div class="box"><h3>Scorecard</h3><div class="scroll"><table><thead><tr><th>Player</th>' +
-    rs.map(function (k) { return '<th>R' + (k + 1) + '</th>'; }).join('') +
-    '<th>Total</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">Italic numbers are this round so far.</p></div><div class="box"><h3>This round</h3>' + hist + '</div>';
+  return '<div class="box score-box"><h3>Scoreboard <span class="round-tag">Round ' + S.round + ' of ' + CONFIG.rounds + '</span></h3><div class="scroll"><table><thead><tr><th>Player</th>' +
+    rs.map(function (k) { return '<th class="' + (k === S.round - 1 ? 'cur-col' : '') + '">R' + (k + 1) + '</th>'; }).join('') +
+    '<th>Total</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">Highlighted column is the current round; Total includes live round points.</p></div><div class="box"><h3>This round</h3>' + hist + '</div>';
 }
 function render() {
   var pan = !inPlay();
-  app.innerHTML = topHTML() + '<section class="seats">' + ids().slice(1).map(seatHTML).join('') + '</section><section class="center' + (pan ? ' pan' : '') + '">' + centerHTML() + '</section>' + meHTML();
+  app.innerHTML = topHTML() + scorebarHTML() + '<section class="seats">' + ids().slice(1).map(seatHTML).join('') + '</section><section class="center' + (pan ? ' pan' : '') + '">' + centerHTML() + '</section>' + meHTML();
   side.innerHTML = sideHTML();
   S.anim = false;
 }
