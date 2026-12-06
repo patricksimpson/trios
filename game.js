@@ -304,7 +304,9 @@ function award(w, c) {
 function endRound() {
   S.breaks = ids().map(function (p) { return score(S.won[p]); });
   ids().forEach(function (p) { S.scores[p].push(S.breaks[p].t); });
-  S.phase = 'roundEnd'; S.battle = null; S.msg = ''; render();
+  S.battle = null; S.msg = '';
+  if (S.round >= CONFIG.rounds) return finish();
+  S.phase = 'roundEnd'; render();
 }
 function nextRound() {
   if (S.round >= CONFIG.rounds) return finish();
